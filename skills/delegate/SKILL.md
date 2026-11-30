@@ -89,3 +89,13 @@ Scout reports get the lighter version. Collect each finding as `{"id","agent","c
 - Don't hand a worker a slice whose pass criterion it cannot run itself.
 - Don't let a passing test output in a worker's report stand in for running it.
 - Don't skip the read because the screen said low risk.
+
+## Talking to the owner (bundle default, added 2026-10-11)
+
+- Plain language. Short sentences. Say what it is, why it matters, and what happens next. No jargon
+  without a one-line explanation. No walls of findings.
+- Every decision that is the owner's to make is asked as a **multiple-choice question in the terminal**
+  with the structured question tool (AskUserQuestion), recommended option first and marked
+  "(Recommended)". Group related decisions into one call (up to four questions). Never ask in prose
+  what can be asked as a choice; never bury a choice in a report.
+- Reports lead with the one verdict line, then at most five bullets, then the questions.

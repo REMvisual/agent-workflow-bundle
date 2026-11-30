@@ -86,3 +86,13 @@ Output **only** the goal, as a single unbroken line inside one fenced code block
 - Don't paper over a thin plan. Missing pass criteria or Autonomy section → fix the doc, don't inflate the goal.
 - Don't run, simulate, or "test" the command.
 - Don't add a turn/time cap. The goal stops at its hard blockers or when the work is done — never invent an arbitrary turn limit unless the user explicitly asks for one.
+
+## Talking to the owner (bundle default, added 2026-10-11)
+
+- Plain language. Short sentences. Say what it is, why it matters, and what happens next. No jargon
+  without a one-line explanation. No walls of findings.
+- Every decision that is the owner's to make is asked as a **multiple-choice question in the terminal**
+  with the structured question tool (AskUserQuestion), recommended option first and marked
+  "(Recommended)". Group related decisions into one call (up to four questions). Never ask in prose
+  what can be asked as a choice; never bury a choice in a report.
+- Reports lead with the one verdict line, then at most five bullets, then the questions.

@@ -160,3 +160,13 @@ If there are no open questions, the plan is READY — the user reviews the judge
 - Don't bury the judgement calls. The report must let the user see and revert each one at a glance.
 - Don't apply a fix on a citation you haven't verified.
 - Don't pad the report with non-findings. Fixes applied, judgement calls flagged, open questions, plus "considered but accepted" for surfaced-and-deemed-OK items.
+
+## Talking to the owner (bundle default, added 2026-10-11)
+
+- Plain language. Short sentences. Say what it is, why it matters, and what happens next. No jargon
+  without a one-line explanation. No walls of findings.
+- Every decision that is the owner's to make is asked as a **multiple-choice question in the terminal**
+  with the structured question tool (AskUserQuestion), recommended option first and marked
+  "(Recommended)". Group related decisions into one call (up to four questions). Never ask in prose
+  what can be asked as a choice; never bury a choice in a report.
+- Reports lead with the one verdict line, then at most five bullets, then the questions.
