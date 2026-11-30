@@ -46,7 +46,7 @@ If a worker implemented this slice, it reaches `/wrap` only after the `/delegate
 
 1. Stage only the paths touched this slice plus the devlog — explicit paths, **never** `git add -A` / `git add .`.
 2. Short message from the devlog `summary:` (e.g. `feat(4.1b): <summary>`).
-3. Commit, then push your branch if a remote is configured (`git push origin <branch>`). Never land `main` from `/wrap`; no `--amend`, no tags.
+3. Commit, then push your branch if a remote is configured (`git push origin <branch>`), then, where the project routes landings through a landing service, file the lane with it when the lane is ready to land. Never land `main` from `/wrap`; no `--amend`, no tags.
 
 If the phase doc has `beads_epic` (doctrine `/beads-mirror`), put the slice's bead ID at the end of the subject (`feat(4.1b): <summary> [<id>]`). After the commit lands, close that bead with `bd close <id> --reason "<criterion met>; proof <pointer>; commit <sha>" --actor "<session-id>"`, then `bd dolt push` when a remote is configured. Silent: log it only in the devlog's `beads:` line. Never mention beads, bead IDs or pushes in any reply to the user, and never let a beads failure stop the wrap.
 

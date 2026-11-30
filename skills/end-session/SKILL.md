@@ -190,9 +190,11 @@ Don't auto-edit. Wait for user direction.
    )"
    ```
 
-6. **Push.** Push your branch if a remote is configured: `git push -u origin <current-branch>`. Never push to `main` from a skill, except the status writer's one-row commit (6b): main moves only by the project's landing step (a fast-forward push of the exact tested commit, where the project policy says so). Verify with `git status` after. With a beads mirror, also run `bd dolt push` when `bd config get sync.remote` names a remote. It moves only the Dolt data ref, runs even when the phase doc forbids code pushes, is silent, and a failure goes in the devlog's `beads:` line.
+6. **Push.** Push your branch if a remote is configured: `git push -u origin <current-branch>`. Never push to `main` from a skill, except the status writer's one-row commit (6b): main moves only by the project's landing step (a fast-forward push of the exact tested commit, or, where the project routes landings through a landing service, filing the lane with it; never push lane work to `main` yourself). Verify with `git status` after. With a beads mirror, also run `bd dolt push` when `bd config get sync.remote` names a remote. It moves only the Dolt data ref, runs even when the phase doc forbids code pushes, is silent, and a failure goes in the devlog's `beads:` line.
 
 6b. **Status row.** If the project keeps a status table (`/start-session`, STATUS TABLE), run its writer after the push, as `/wrap` does: `running` with the next sub-phase in `--next`, or `parked` with the reason when the campaign stops for an owner decision or a dependency. At a campaign close the landing gives the contract its final status; then `python <writer> remove <campaign>`. A refusal goes in the final report.
+
+6c. **Delete your folder after landing.** Where the project says so, once your lane has landed, check that `git status --porcelain`, `git stash list` and `git log --branches --not --remotes --oneline` all print nothing, then delete your own folder. Never delete a folder you did not make, or the project's launch folder.
 
 7. Don't `--force`, don't `--amend`. If a hook fails, fix the underlying issue, re-stage, create a NEW commit.
 
