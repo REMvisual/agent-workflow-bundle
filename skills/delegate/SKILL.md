@@ -81,7 +81,8 @@ Scout reports get the lighter version. Collect each finding as `{"id","agent","c
 4. **Jev orders and gates; it never excuses reading or applies anything.** Skipped screen means the prose rubric, not a free pass.
 5. **Mark every dispatched prompt with `ROLE:<name>`** so `/tier-check` can prove the tier from transcripts.
 6. **Two rejections, then the judge does it.** Log the lesson.
-7. **The judge is a tier, not a named model.** Whatever frontier model the session runs is the judge — it changes between sessions and sometimes mid-session. Never pin a model name in a skill, a goal, or a report, and pass `/tier-check` the `--main` prefix you are actually on.
+7. **GPU turns stay with the judge.** Where the project has a GPU ledger (doctrine: WORKFLOW.md, GPU turns and landings), a worker's slice needs no GPU, or the judge takes the turn and hands the worker the command to run inside it; scouts and workers never queue on the ledger or file a landing themselves.
+8. **The judge is a tier, not a named model.** Whatever frontier model the session runs is the judge — it changes between sessions and sometimes mid-session. Never pin a model name in a skill, a goal, or a report, and pass `/tier-check` the `--main` prefix you are actually on.
 
 ## What NOT to do
 

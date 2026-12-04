@@ -194,6 +194,8 @@ Don't auto-edit. Wait for user direction.
 
 6b. **Status row.** If the project keeps a status table (`/start-session`, STATUS TABLE), run its writer after the push, as `/wrap` does: `running` with the next sub-phase in `--next`, or `parked` with the reason when the campaign stops for an owner decision or a dependency. At a campaign close the landing gives the contract its final status; then `python <writer> remove <campaign>`. A refusal goes in the final report.
 
+6a. **File the lane, once.** Where the project has a landing step (doctrine: WORKFLOW.md, GPU turns and landings), file the lane after the push only when this close-out meets the lane's pass criteria, and only if no landing for this lane is already in flight (check the desk's status first). Then follow it with the project's wait command to its end; a landing that waits on the owner is reported as waiting, not chased. A phase or wave close inside an unfinished lane only pushes.
+
 6c. **Delete your folder after landing.** Where the project says so, once your lane has landed, check that `git status --porcelain`, `git stash list` and `git log --branches --not --remotes --oneline` all print nothing, then delete your own folder. Never delete a folder you did not make, or the project's launch folder.
 
 7. Don't `--force`, don't `--amend`. If a hook fails, fix the underlying issue, re-stage, create a NEW commit.

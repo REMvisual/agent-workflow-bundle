@@ -63,6 +63,10 @@ Claude Code cannot restrict Bash per command for one agent, and `permissions.den
 
 `/beads-mirror` needs the `bd` CLI on PATH and a project already set up with beads (`.beads/`, healthy `bd ready`). On Windows install bd with `npm install -g @beads/bd` only. Nothing is installed or configured by this bundle. Projects or campaigns without beads are unaffected: the session skills skip every beads step silently. To keep permission prompts from stalling a goal, allow the everyday `bd` commands (`create`, `close`, `list`, `show`, `update`, `ready`, `note`, `heartbeat`, `children`, `stale`, `reclaim`, `unclaim`, `config`, `dolt`) in the project's `.claude/settings.local.json` or the equivalent Codex approval list.
 
+## GPU ledger and landing step (optional)
+
+The bundle installs neither. A project or machine that shares a GPU through a ledger, or lands lanes through a landing desk, names it with its exact commands in its own instructions (AGENTS.md, a knowledge file, or the machine's global instructions); the session skills then copy those commands into each contract and goal (WORKFLOW.md, GPU turns and landings). Without one, they skip it silently.
+
 ## Updating an installed bundle
 
 Updates use the same installer with the `-Overwrite` / `OVERWRITE=1` flag. The flag is destructive — it deletes each installed skill subtree before copying the new one — so follow the steps in order rather than running the installer directly.

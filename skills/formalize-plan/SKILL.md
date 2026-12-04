@@ -27,6 +27,7 @@ DO:
    - **Gate tiers** — classify each pause as **self-serve** (automated check + log + `approval: pending` + continue; e.g. aesthetic sign-offs, the per-sub-phase approval cadence), **conditional-proceed** (a decision pre-authorized with a testable rule — "accept X if `<check>` passes, else stop"), or **hard-stop** (genuinely irreversible/unsettled: git history rewrite, spec edits, a core/upstream fork, an unsettled decision).
    - **Pre-authorizations** — the resolved conditional-proceed decisions, written so the loop can act on them without asking.
    - **Hard blockers** — the tier-3 list that should stop the run.
+   - **GPU and landing lines** (doctrine: WORKFLOW.md, GPU turns and landings) — only where the project or machine names a GPU ledger or a landing step: one **GPU line** (check, take and give back a turn, commands copied exactly from where they are named; every GPU step, whether build, render, app-driving gate, capture or model run, runs inside a turn; waiting for one is progress, never a blocker) and one **landing line** (file the lane once, when its pass criteria are met, and wait for it; slices and waves only push the branch). Written once here, they cover every lane, slice and wave; don't repeat them per slice.
 
    A short `/slash-goal` then just points at this doc instead of re-encoding it.
 

@@ -52,6 +52,8 @@ Implementation specifics, API designs, code patterns.
 - Human-intervention points: __LIST__
 - Gate tiers: self-serve __LIST__ / conditional-proceed __LIST__ / hard-stop __LIST__
 - Pre-authorizations: __LIST__
+- GPU line (only with a GPU ledger): __CHECK / TAKE / GIVE BACK COMMANDS__; every GPU step runs inside a turn; waiting is progress
+- Landing line (only with a landing step): file once when the pass criteria are met: __FILE / WAIT COMMANDS__
 
 ## Delegation
 

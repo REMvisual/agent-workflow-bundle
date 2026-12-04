@@ -53,12 +53,14 @@ Complete <Phase N> from current HEAD. Open with $start-session and use docs/phas
 
 Drop anything the phase doc already states — don't re-encode sub-slice order, pass criteria, or the per-slice ritual, which the doc and the wrap command already own. The rails below stay regardless of length.
 
+**GPU and landing lines** (doctrine: WORKFLOW.md, GPU turns and landings). Where the phase doc's Autonomy section carries them, add both to the goal, commands copied from the doc, in this shape: `Run every GPU step inside a turn from <take command> and give it back with <give-back command> when the step ends; while queued keep doing the non-GPU work and check again calmly, a wait is progress and never a reason to stop, skip a gate or relax a timeout. File the lane once with <file command> when its pass criteria are met and follow it with <wait command> to its end; each $wrap only pushes the branch.` If the doc lacks them but the project names a ledger or landing step, add them to the doc first.
+
 **Workflow-command syntax depends on the target runner:**
 
 - **Default (unspecified) → Codex `$` form.** Write `$start-session`, `$wrap`, `$audit`, `$end-session`. In this form **every `$` token MUST be flanked by spaces** — never put a comma, period, semicolon, or any other character directly against it (`$wrap,` / `$audit.` / `$end-session;` won't parse). Phrase so each token is *followed by a space and a word* (`... with $wrap and run $audit then a final $end-session at phase end`), not by punctuation.
 - **Claude Code (only when the user asks — e.g. "for claude", "claude format", "slashes") → `/` form.** Write `/start-session`, `/wrap`, `/audit`, `/end-session`. Punctuation adjacency is fine here (`/wrap;` parses).
 
-The non-negotiable rails: open with the session-start command, the phase doc as the contract, "don't start the next phase," proof-first, per-slice close with the wrap command, delegation per the Delegation section with the check protocol, audit + end-session at phase end, explicit-paths-only / no `git add -A` / no push, the anti-stall behavior, and "stop only for a real hard blocker."
+The non-negotiable rails: open with the session-start command, the phase doc as the contract, "don't start the next phase," proof-first, per-slice close with the wrap command, delegation per the Delegation section with the check protocol, audit + end-session at phase end, explicit-paths-only / no `git add -A` / no push, the anti-stall behavior, the GPU and landing lines where the doc has them, and "stop only for a real hard blocker."
 
 ### Step 4: Return the goal — and nothing else
 
@@ -75,6 +77,7 @@ Output **only** the goal, as a single unbroken line inside one fenced code block
 7. **Match workflow-command syntax to the target runner.** Default to Codex `$` form (`$start-session`, `$wrap`, `$audit`, `$end-session`) with **every `$` token flanked by spaces — never touching a comma, period, or semicolon**, or Codex won't parse it. Only when the user asks for Claude Code ("for claude", "slash format") use `/` form instead, where punctuation adjacency is fine. (MCP paths and shell commands keep their real syntax in both.)
 8. **Output only the goal — one unbroken line, nothing else.** A single fenced block with no internal line breaks, no surrounding prose, no command line. Never a file. Generate, don't run.
 9. **"No landing" means main.** The rail forbids landing `main` and pushing tags; pushing the loop's own branch is expected (one push rule across the bundle: commit on your branch, push your branch, land main only by the project's landing step (its fast-forward push, or its landing service where it has one)). A campaign mirrored into beads (`beads_epic` in its phase doc) still syncs its Dolt data ref from `$wrap` / `$end-session`. That isn't a code push, and the goal needn't mention beads at all (doctrine `/beads-mirror`).
+10. **A GPU wait is not a hard blocker.** Waiting for a GPU turn or for a landing in flight never stops, rewrites or "completes" the goal. Only the ledger itself broken, or no turn for hours with nothing else left to do, is reported, in one plain sentence. Land once per lane, never per slice or wave.
 
 ## What NOT to do
 

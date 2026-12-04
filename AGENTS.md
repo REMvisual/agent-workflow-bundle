@@ -176,6 +176,8 @@ These are settled decisions — honor them when editing skills:
 - **Proof altitude:** every user-facing feature phase needs a pass criterion that is *false unless the experience exists* — visible/behavioral/executing, with vision_eval asserting screenshot content. Readback/log/"artifact exists" can be cleared by a mock. Citing a spec is not verifying against it. This is what `/plan-audit`'s acceptance-bar agent enforces.
 - **Model tiers:** scouts read, workers implement one sub-slice, the session judges, Jev screens. The judge is never a subagent; workers never commit. Doctrine in `/delegate`, proof in `/tier-check`. Spawning Explore or a generic agent for reading is a defect: they inherit the session model.
 
+- **GPU turns and landings:** where a project or machine names a GPU ledger or a landing step, every contract and goal carries one GPU line and one landing line, every GPU step runs inside a turn, a wait is progress and never a blocker, and a lane is filed once when its pass criteria are met (never from `/wrap` or `/checkpoint`). Doctrine in WORKFLOW.md (GPU turns and landings); skills cite it, never restate it.
+
 ## What to avoid
 
 - **Editing an installed copy instead of the bundle source.** Changes belong in `skills/` here, then deploy outward. Editing in an install root is a treadmill that the next update overwrites.

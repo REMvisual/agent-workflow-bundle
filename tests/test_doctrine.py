@@ -152,3 +152,18 @@ def test_docs_never_pin_the_judge_to_a_named_model(repo_root):
                 continue
             for name in NAMED:
                 assert name not in line, f"{p.name}:{i} pins the judge to {name}: {line.strip()}"
+
+
+def test_gpu_turns_and_landings_have_one_doctrine_place_and_the_skills_cite_it(repo_root):
+    workflow = (repo_root / "WORKFLOW.md").read_text(encoding="utf-8")
+    assert "### GPU turns and landings" in workflow
+    for phrase in ("No GPU work without a turn", "Waiting is progress, not a blocker", "Land once per lane"):
+        assert phrase in workflow
+    for name in ("formalize-plan", "slash-goal", "start-session", "wrap", "end-session", "delegate", "plan-audit"):
+        _, text = skill(repo_root, name)
+        assert "GPU turns and landings" in text, f"{name} does not cite the doctrine"
+    _, wrap = skill(repo_root, "wrap")
+    assert "never files a landing" in wrap
+    assert "file the lane with it when the lane is ready" not in wrap
+    _, goal = skill(repo_root, "slash-goal")
+    assert "A GPU wait is not a hard blocker" in goal
